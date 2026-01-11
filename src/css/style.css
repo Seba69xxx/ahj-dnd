@@ -1,0 +1,150 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0079bf;
+  margin: 0;
+  padding: 20px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.board {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  height: 100%;
+  overflow-x: auto;
+}
+
+.column {
+  background-color: #ebecf0;
+  border-radius: 3px;
+  width: 300px;
+  min-width: 300px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.column-header {
+  font-weight: bold;
+  padding-bottom: 10px;
+  cursor: default;
+}
+
+.cards-list {
+  flex-grow: 1;
+  min-height: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+  padding: 6px 8px;
+  cursor: pointer;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.card:hover {
+  background-color: #f4f5f7;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  border-radius: 3px;
+  display: none;
+  font-size: 16px;
+  color: #6b778c;
+}
+
+.delete-btn:hover {
+  background-color: #dfe1e6;
+  color: #172b4d;
+}
+
+.card:hover .delete-btn {
+  display: block;
+}
+
+.add-card-wrapper {
+  margin-top: 10px;
+}
+
+.add-btn {
+  color: #5e6c84;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.add-btn:hover {
+  background-color: rgba(9,30,66,.08);
+  color: #172b4d;
+}
+
+.add-form {
+  display: none;
+}
+
+.add-form.active {
+  display: block;
+}
+
+.textarea {
+  width: 100%;
+  border: none;
+  resize: none;
+  border-radius: 3px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+  margin-bottom: 5px;
+}
+
+.submit-btn {
+  background-color: #5aac44;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 5px;
+  color: #6b778c;
+}
+
+.dragged {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+  transform: rotate(3deg);
+  cursor: grabbing;
+}
+
+.ghost {
+  background-color: rgba(9,30,66,.04);
+  border-radius: 3px;
+}
+
+body.grabbing {
+  cursor: grabbing !important;
+}
